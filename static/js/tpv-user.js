@@ -800,6 +800,8 @@ function bindBongStopButton() {
 window.stop_bong_game_user = stop_bong_game_user;
 
 function resetUserBongView() {
+    document.getElementById("bong-author-award-detail").hidden = true;
+    document.getElementById("bong-author-label").textContent = "АВТОР ВОПРОСА";
     bongGameActive = false;
     bongStopRequested = false;
 
@@ -860,6 +862,9 @@ socket.on("tpv_bong_prepare_user", async (data) => {
     const status = document.getElementById("bong-game-status");
     if (status) status.textContent = "Ведущий выбирает вариант";
 
+    const detail = document.getElementById("bong-author-award-detail");
+    detail.hidden = true;
+    document.getElementById("bong-author-label").textContent = data?.authors?.length === 2 ? "АВТОРЫ ВОПРОСОВ" : "АВТОР ВОПРОСА";
     const author = document.getElementById("bong-question-author");
     if (author) {
         author.textContent = data?.author || "— Автор вопроса —";
@@ -1029,3 +1034,10 @@ function setPlayerGameStatus(isSelected) {
         status.classList.remove("status-change");
     }, 700);
 }
+
+socket.on("tpv_author_award_detail_user", data => {
+    const detail = document.getElementById("bong-author-award-detail");
+    if (!detail || data?.authors?.length !== 2) return;
+    detail.textContent = data.authors.map(name => `${name}: ${Number(data.amount).toLocaleString("ru-RU")}`).join(" & ");
+    detail.hidden = false;
+});

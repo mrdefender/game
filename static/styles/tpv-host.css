@@ -1746,3 +1746,5 @@ body::after {
     font-weight: 700;
     white-space: nowrap;
 }
+
+#bong-question-author { white-space: normal; overflow-wrap: anywhere; }

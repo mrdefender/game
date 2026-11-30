@@ -2561,3 +2561,6 @@ body {
     text-align: left;
   }
 }
+
+#bong-question-author, #bong-author-award-detail { white-space: normal; overflow-wrap: anywhere; }
+#bong-author-award-detail[hidden] { display: none !important; }

@@ -453,6 +453,7 @@ function bongPrepare(data) {
   $("section-bong-game").classList.remove("bong");
 
   $("bong-current-sum").textContent = fmt(data?.currentMoney);
+  $("bong-author-label").textContent = data?.authors?.length === 2 ? "АВТОРЫ ВОПРОСОВ" : "АВТОР ВОПРОСА";
   $("bong-question-author").textContent =
     data?.author || "— Автор вопроса —";
   $("bong-status").textContent = "ВЫБЕРИТЕ ВАРИАНТ";
@@ -494,7 +495,7 @@ function showAward(data, type) {
   clearTimeout(awardTimer);
 
   $("award-caption").textContent =
-    type === "player" ? "ВЫИГРЫШ ИГРОКА" : "ВЫИГРЫШ АВТОРА";
+    type === "player" ? "ВЫИГРЫШ ИГРОКА" : (data?.authors?.length === 2 ? "ВЫИГРЫШ КАЖДОГО АВТОРА" : "ВЫИГРЫШ АВТОРА");
   $("award-name").textContent =
     data?.player || data?.author || data?.name || "—";
   $("award-sum").textContent = fmt(data?.amount ?? data?.sum);

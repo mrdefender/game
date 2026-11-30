@@ -13,6 +13,26 @@ var sum_results = 0;
 var bongPlayerName = "";
 var bongLastPresentedValue = 0;
 var bongRunFinished = false;
+let originalQuestionAuthor = null;
+let currentQuestionAuthor = null;
+let bongAuthors = [];
+let bongAwardId = null;
+let bongAwardSent = false;
+function resetAuthorState() {
+    originalQuestionAuthor = currentQuestionAuthor = null;
+    bongAuthors = [];
+    bongAwardId = null;
+    bongAwardSent = false;
+    renderBongAuthors();
+}
+function renderBongAuthors() {
+    const dual = bongAuthors.length === 2;
+    document.getElementById("bong-question-author").textContent = bongAuthors.join(" & ") || "— Автор вопроса —";
+    document.getElementById("bong-author-label").textContent = dual ? "АВТОРЫ" : "АВТОР";
+    document.getElementById("bong-award-label").textContent = dual ? "ВЫИГРЫШ КАЖДОГО АВТОРА" : "ВЫИГРЫШ АВТОРА";
+    document.getElementById("action-bong-author-win").textContent = dual ? "ВЫИГРЫШ АВТОРОВ" : "ВЫИГРЫШ АВТОРА";
+}
+
 
 const tpvGame = window.TPVGame || null;
 
@@ -162,6 +182,7 @@ function stop_current_sound() {
     currentAudio.length = 0;
 }
 function init_game(){
+    resetAuthorState();
     stopRoundTimer();
     document.getElementById("control-timer-seconds").value=240;
     document.getElementById("control-circle").value=1;
@@ -871,6 +892,7 @@ socket.on("question_selected", (data) => {
     console.log(data);
     if (data=="fail")
     {
+        currentQuestionAuthor = null;
         document.getElementById("question-text").textContent = "";
         document.getElementById("question-answer").textContent = "";
         document.getElementById("question-author").textContent = "";
@@ -878,6 +900,11 @@ socket.on("question_selected", (data) => {
         return;
     }
     
+        currentQuestionAuthor = String(data[3] || "").trim();
+        if (!data[4]?.replacement) {
+            resetAuthorState();
+            currentQuestionAuthor = originalQuestionAuthor = String(data[3] || "").trim();
+        }
         document.getElementById("question-text").textContent = data[0];
         document.getElementById("question-answer").textContent = data[1];
         document.getElementById("question-author").textContent = data[3];
@@ -1139,6 +1166,12 @@ function advanceRoundAfterSuccess(completedRound) {
 
 
 function wrong(){
+    if (!currentQuestionAuthor || bongAwardId !== null) return;
+    bongAuthors = [...new Set([currentQuestionAuthor, originalQuestionAuthor].filter(Boolean))];
+    bongAwardId = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`;
+    bongAwardSent = false;
+    sum_results = 0;
+    renderBongAuthors();
     name_player = document.getElementById("display-current-player").textContent;
     if (parseInt(document.getElementById("control-current-money").value)!=0)
         document.getElementById("action-bong-start").disabled = false;
@@ -1150,6 +1183,7 @@ function wrong(){
         player: name_player,
         questionNumber: wrongQuestionNumber,
         wrongIndex: wrongIndex,
+        authors: bongAuthors,
         state: state
     });
     stop_current_sound();
@@ -1175,7 +1209,7 @@ function wrong(){
     {
        document.getElementById("correct-indicator-5").classList.add("status-orb-wrong-answer");
     }
-    document.getElementById("bong-question-author").textContent = document.getElementById("question-author").textContent;
+
     if (parseInt(document.getElementById("control-current-money").value)==0)
         {
             sum_bong_game = 1000;
@@ -1305,6 +1339,7 @@ function start_bong_game() {
 
     emitBongToPlayer("tpv_bong_prepare", {
         currentMoney: currentMoney,
+        authors: bongAuthors,
         author: bongAuthor
     });
 
@@ -1339,6 +1374,7 @@ function selectBongVariant(option) {
 
     emitBongToPlayer("tpv_bong_selected", {
         option: select_bong_game,
+        authors: bongAuthors,
         author: document.getElementById("bong-question-author")?.textContent
             || document.getElementById("question-author")?.textContent
             || "— Автор вопроса —"
@@ -1516,23 +1552,22 @@ socket.on("tpv_bong_stop_requested", (data) => {
 });
 
 function sum_for_author(){
-    if (document.getElementById("bong-current-sum").textContent == "ГОНГ")
-    {
-        sum_bong_game = parseInt(document.getElementById("control-current-money").value)+1000;
-        document.getElementById("bong-game-status").textContent=sum_bong_game.toLocaleString("ru-RU");
-        document.getElementById("control-current-money").value = 0;
-        update_data();
-        if (document.getElementById("bong-question-author").textContent!="— Автор вопроса —")
-            socket.emit("add_result_author",{sum_author:sum_bong_game,name_author:document.getElementById("bong-question-author").textContent})
-        return;
-    }
-    sum_bong_game = parseInt(document.getElementById("control-current-money").value) - sum_results +1000
-    console.log(sum_bong_game)
-    document.getElementById("bong-game-status").textContent=sum_bong_game.toLocaleString("ru-RU");
-    document.getElementById("control-current-money").value = sum_results;
-    if (document.getElementById("bong-question-author").textContent!="— Автор вопроса —")
-        
-        socket.emit("add_result_author",{sum_author:sum_bong_game,name_author:document.getElementById("bong-question-author").textContent})
+    if (bongAwardSent || !bongAuthors.length || !bongAwardId || document.getElementById("action-bong-author-win").disabled) return;
+    const money = Number(document.getElementById("control-current-money").value) || 0;
+    const caught = document.getElementById("bong-current-sum").textContent === "ГОНГ";
+    const saved = caught ? 0 : sum_results;
+    sum_bong_game = money - saved + 1000;
+    bongAwardSent = true;
+    document.getElementById("action-bong-author-win").disabled = true;
+    document.getElementById("bong-game-status").textContent = sum_bong_game.toLocaleString("ru-RU");
+    document.getElementById("control-current-money").value = saved;
+    socket.emit("add_result_author", {
+        sum_author: sum_bong_game,
+        name_author: bongAuthors[0],
+        authors: bongAuthors,
+        award_id: bongAwardId,
+        player: getCurrentBongPlayer()
+    });
     update_data();
 }
 

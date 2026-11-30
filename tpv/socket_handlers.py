@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import time
+from threading import RLock
 
 from flask import session
 from typing import Any, Mapping
@@ -141,6 +142,8 @@ class TpvSocketHandlers:
         self._versus_state = {"show": False, "player": ""}
         self._wait_state = {"revision": 0, "active": False, "ends_at_ms": 0}
         self._wait_deadline = 0.0
+        self._author_award_lock = RLock()
+        self._author_awards = set()
 
         self.get_room_code = runtime["get_room_code"]
         self.emit_tpv_host = runtime["emit_tpv_host"]
@@ -709,8 +712,8 @@ class TpvSocketHandlers:
         # Игрок не должен понимать длину игры по первым значениям.
         # =========================================================
 
-        min_steps = 4
-        max_steps = 16
+        min_steps = 6
+        max_steps = 18
 
         count = min(
             rnd.randint(min_steps, max_steps),
@@ -1280,6 +1283,7 @@ class TpvSocketHandlers:
             answer,
             comment,
             author,
+            {"replacement": replacement},
         ]
 
         result_user_spec = {
@@ -1342,51 +1346,47 @@ class TpvSocketHandlers:
     # ------------------------------------------------------------------
 
     def add_result_author(self, data):
-        amount = int(
-            data.get("sum_author", 0) or 0
-        )
-        author_name = data.get(
-            "name_author",
-            "",
-        )
-
-        self.archive.record_author_result(
-            author_name,
-            amount,
-        )
-
-        author = self.db.session.scalar(
-            self.db.select(self.UsersTpv).where(
-                self.UsersTpv.username
-                == data["name_author"]
-            )
-        )
-
-        if author is None:
-            author = self.UsersTpv()
-            author.username = data["name_author"]
-            author.flip = "false"
-            author.money = data["sum_author"]
-            author.approve = "false"
-            author.flip_col = 0
-
-            self.db.session.add(author)
-            self.db.session.flush()
-            self.db.session.commit()
-        else:
-            author.money = (
-                author.money
-                + data["sum_author"]
-            )
-            self.db.session.commit()
-
-        self.emit_tpv_spectator(
-            "tpv_author_win_user",
-            {
-                "amount": amount,
-                "author": author_name,
-            },
-        )
+        amount = int(data.get("sum_author", 0) or 0)
+        raw = data.get("authors")
+        if raw is None:
+            raw = [data.get("name_author", "")]
+        if not isinstance(raw, list) or not 1 <= len(raw) <= 2 or amount < 0:
+            return
+        if any(not isinstance(name, str) or not name.strip() for name in raw):
+            return
+        names = list(dict.fromkeys(name.strip() for name in raw))
+        award_id = data.get("award_id")
+        key = (self.get_room_code(), str(award_id)) if award_id else None
+        with self._author_award_lock:
+            if key is not None and key in self._author_awards:
+                return
+            try:
+                for name in names:
+                    author = self.db.session.scalar(
+                        self.db.select(self.UsersTpv).where(self.UsersTpv.username == name)
+                    )
+                    if author is None:
+                        author = self.UsersTpv()
+                        author.username = name
+                        author.flip = "false"
+                        author.money = amount
+                        author.approve = "false"
+                        author.flip_col = 0
+                        self.db.session.add(author)
+                    else:
+                        author.money = (author.money or 0) + amount
+                self.db.session.commit()
+            except Exception:
+                self.db.session.rollback()
+                raise
+            if key is not None:
+                self._author_awards.add(key)
+            for name in names:
+                self.archive.record_author_result(name, amount)
+        payload = {"amount": amount, "author": " & ".join(names), "authors": names}
+        self.emit_tpv_spectator("tpv_author_win_user", payload)
+        if len(names) == 2 and data.get("player"):
+            self.emit_tpv_player(data["player"], "tpv_author_award_detail_user", payload)
 
     def add_result_player(self, data):
         amount = int(
