@@ -462,10 +462,10 @@ def join():
             if give_name_game(request.form['room_id']) == 'tpv':
                 find_user = db.session.scalar(db.select(UsersTpv).where(UsersTpv.username==user_name))
                 if find_user == None:
-                    flash ('К сожалению, Ваша заявку на игру не найдена.')
+                    flash ('К сожалению, Ваша заявка на игру не найдена.')
                     return render_template("login.html", yandex_user=yandex_user)
                 if find_user.flip=="false" or find_user.flip==None:
-                    flash ('К сожалению, Ваша заявку на игру не подтверждена! Отстуствует тема замены.')
+                    flash ('К сожалению, Ваша заявка на игру не подтверждена! Отстуствует тема замены.')
                     return render_template("login.html", yandex_user=yandex_user)  
                 # TPV 15.1.2.1.8.13 runtime source
                 required_flip_questions = TPV_REQUIRED_FLIP_QUESTIONS
@@ -481,7 +481,7 @@ def join():
                 if int(find_user.flip_col) < required_flip_questions:
                     flash(
                         'К сожалению, Ваша заявка на игру не подтверждена! '
-                        f'Недостаточно вопросов замены: {find_user.flip_col}/{required_flip_questions}.'
+                        f'Недостаточно вопросов по Вашей теме замены: {find_user.flip_col}/{required_flip_questions}.'
                     )
                     return render_template("login.html", yandex_user=yandex_user)
                 user_tpv = QueryTpv()
