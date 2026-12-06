@@ -1554,14 +1554,15 @@ def answered_check_spec():
         except:
             return json.dumps("fail")  
 
-    
-@app.route('/send_answer', methods=["POST", "GET"])
-def send_answer():
-    if request.method == 'POST':
+
+@socketio.on("send_answer")    
+#@app.route('/send_answer', methods=["POST", "GET"])
+def send_answer(data):
+    #if request.method == 'POST':
         try:
-            u_tmp = request.json['user']
-            a_tnp = request.json['answer_user']
-            t_tmp = request.json['time_answer']
+            u_tmp = data.get("user")
+            a_tnp = data.get("answer_user")
+            t_tmp = data.get("time_answer")
             user = db.session.scalar(db.select(Users).where(Users.username == u_tmp))
             if (user.status == "given task main") | (user.status == "check main x2") :
                 user.status = "answered main"
@@ -2376,13 +2377,14 @@ def get_task_otbor():
         except:
             return json.dumps("fail")
 
-@app.route('/send_answer_otbor', methods=["POST", "GET"])
-def send_answer_otbor():
-    if request.method == 'POST':
+@socketio.on("send_answer_otbor")
+#@app.route('/send_answer_otbor', methods=["POST", "GET"])
+def send_answer_otbor(data):
+    #if request.method == 'POST':
         try:
-            ans = request.json['ans_otbor']
-            user = request.json['user']
-            time = request.json['time_answer']
+            ans = data.get("ans_otbor")
+            user = data.get("user")
+            time = data.get("time_answer")
             user_db = db.session.scalar(db.select(Users).where(Users.username == user))
             user_db.answer = ans
             user_db.time = time

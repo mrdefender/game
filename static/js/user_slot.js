@@ -657,28 +657,29 @@ function send_answer_otbor(){
         document.getElementById("otbor_input").value = "0";
      }
      var time_answer = (Date.now() - parseInt(document.getElementById("time-start").value))/1000;
-        fetch('/send_answer_otbor', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name, ans_otbor:ans_otbor,time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+     socket.emit("send_answer_otbor",{ user:user_name, ans_otbor:ans_otbor,time_answer:time_answer})
+        //fetch('/send_answer_otbor', {
+       // method: 'POST',
+       // body: JSON.stringify({ user:user_name, ans_otbor:ans_otbor,time_answer:time_answer}),
+       // headers: {
+        //    'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data=="fail")
-    {
-       return; 
-    }
+    //if (data=="fail")
+   // {
+   //    return; 
+   // }
     document.getElementById("otbor_submit").disabled = true;
 
-})
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//})
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 }
 socket.on("get_helps", (data) => {
     get_helps(data);
@@ -987,22 +988,23 @@ function a1(){
     document.getElementById("ans").value = "o1";
     document.getElementById("o1").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"1",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"1",time_answer:time_answer})
+    //fetch('/send_answer', {
+    //    method: 'POST',
+    //    body: JSON.stringify({ user:user_name,answer_user:"1",time_answer:time_answer}),
+    //    headers: {
+   //         'Content-Type': 'application/json'
+//}
+   // }
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+    //if (data == "fail")
+    //{
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1011,11 +1013,11 @@ function a1(){
      document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
@@ -1026,22 +1028,23 @@ function a2(){
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o2").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"2",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1050,37 +1053,38 @@ function a2(){
      document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a3(){
-    if (document.getElementById("ex2").value == "x2-2")
+        if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o3";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o3").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"3",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"3",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1089,37 +1093,38 @@ function a3(){
      document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a4(){
-    if (document.getElementById("ex2").value == "x2-2")
+        if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o4";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o4").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"4",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"4",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1127,38 +1132,39 @@ function a4(){
     document.getElementById("pauden").disabled = true;
      document.getElementById("pfact").disabled = true;
     status_btn(true);
-   // clearInterval(timeWainAnswerFromMain);
-})
+  //  clearInterval(timeWainAnswerFromMain);
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a5(){
-    if (document.getElementById("ex2").value == "x2-2")
+        if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o5";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o5").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"5",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"5",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1166,38 +1172,39 @@ function a5(){
     document.getElementById("pauden").disabled = true;
      document.getElementById("pfact").disabled = true;
     status_btn(true);
-   // clearInterval(timeWainAnswerFromMain);
-})
+  //  clearInterval(timeWainAnswerFromMain);
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a6(){
-    if (document.getElementById("ex2").value == "x2-2")
+        if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o6";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o6").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"6",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"6",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1206,37 +1213,38 @@ function a6(){
      document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a7(){
-    if (document.getElementById("ex2").value == "x2-2")
+       if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o7";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o7").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"7",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"7",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1245,37 +1253,38 @@ function a7(){
      document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a8(){
-    if (document.getElementById("ex2").value == "x2-2")
+       if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o8";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o8").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"8",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"8",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1284,36 +1293,37 @@ function a8(){
      document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 function a9(){
-    if (document.getElementById("ex2").value == "x2-2")
+       if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o9";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o9").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"9",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"9",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1322,37 +1332,37 @@ function a9(){
      document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
-
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 }
 
 function a10(){
-    if (document.getElementById("ex2").value == "x2-2")
+       if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o10";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o10").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"10",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"10",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1361,37 +1371,38 @@ function a10(){
      document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a11(){
-    if (document.getElementById("ex2").value == "x2-2")
+      if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o11";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o11").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"11",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"11",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1400,37 +1411,38 @@ function a11(){
      document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a12(){
-    if (document.getElementById("ex2").value == "x2-2")
+        if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o12";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o12").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"12",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"12",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1439,37 +1451,38 @@ function a12(){
      document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a13(){
-    if (document.getElementById("ex2").value == "x2-2")
+        if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o13";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o13").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"13",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"13",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
@@ -1477,90 +1490,92 @@ function a13(){
     document.getElementById("pauden").disabled = true;
      document.getElementById("pfact").disabled = true;
     status_btn(true);
-   // clearInterval(timeWainAnswerFromMain);
-})
+  //  clearInterval(timeWainAnswerFromMain);
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a14(){
-    if (document.getElementById("ex2").value == "x2-2")
+       if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o14";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o14").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"14",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"14",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
     document.getElementById("px2").disabled = true;
     document.getElementById("pauden").disabled = true;
-    document.getElementById("pfact").disabled = true;
+     document.getElementById("pfact").disabled = true;
     status_btn(true);
   //  clearInterval(timeWainAnswerFromMain);
-})
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
 function a15(){
-    if (document.getElementById("ex2").value == "x2-2")
+        if (document.getElementById("ex2").value == "x2-2")
         document.getElementById("ex2").value = ""
     document.getElementById("ans").value = "o15";
      var user_name = document.getElementById("user_name").value;
     document.getElementById("o15").style.backgroundColor = "orange";
     var time_answer = (Date.now() - parseFloat(document.getElementById("time-start").value))/1000;
-    fetch('/send_answer', {
-        method: 'POST',
-        body: JSON.stringify({ user:user_name,answer_user:"15",time_answer:time_answer}),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    }
-)
-.then(response => response.json())
+    socket.emit("send_answer",{ user:user_name,answer_user:"15",time_answer:time_answer})
+    //fetch('/send_answer', {
+      //  method: 'POST',
+      //  body: JSON.stringify({ user:user_name,answer_user:"2",time_answer:time_answer}),
+      //  headers: {
+       //     'Content-Type': 'application/json'
+       // }
+    //}
+//)
+//.then(response => response.json())
 
-.then(data => {
+//.then(data => {
 
-    if (data == "fail")
-    {
-        return;
-    }
+   // if (data == "fail")
+   // {
+    //    return;
+   // }
     document.getElementById("p50_50").disabled = true;
     document.getElementById("palter").disabled = true;
     document.getElementById("pnavi").disabled = true;
     document.getElementById("px2").disabled = true;
     document.getElementById("pauden").disabled = true;
-    document.getElementById("pfact").disabled = true;
+     document.getElementById("pfact").disabled = true;
     status_btn(true);
-   // clearInterval(timeWainAnswerFromMain);
-})
+  //  clearInterval(timeWainAnswerFromMain);
+//})
 
-.catch(error => {
-console.error('Ошибка:', error);
-});
+//.catch(error => {
+//console.error('Ошибка:', error);
+//});
 
 }
 
