@@ -1076,13 +1076,23 @@ function show_winner_otbor(data){
 
 socket.on("count_answer_interactive_for_spec", (data) => {
     console.log(data)
+    if (data>=20)
+    {
+        let module = data%10
+        if ((module==0) || (module>=5))
+            document.getElementById("users").value = data.toString() + " ответов в интерактиве";
+        if (module==1)
+            document.getElementById("users").value = " ответ в интерактиве";
+        if ((module>=2) && (module<=4))
+            document.getElementById("users").value = data.toString() + " ответа в интерактиве";
+    }
     if (data==0)
         document.getElementById("users").value = "";
     if (data==1)
         document.getElementById("users").value = "1 ответ в интерактиве";
     if ((data>=2) && (data<=4))
         document.getElementById("users").value = data.toString() + " ответа в интерактиве";
-    if (data>=5)
+    if ((data>=5) && (data<20))
         document.getElementById("users").value = data.toString() + " ответов в интерактиве";
 })
 

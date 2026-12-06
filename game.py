@@ -987,12 +987,29 @@ def navi():
         
         max_c = max(col_max)
         max_r = max(row_max)
+        duble_c = []
+        duble_r = []
+        for i in range(0,5):
+            if col_max[i] == max_c:
+                duble_c.append(i)
+        for i in range(0,3):
+            if row_max[i] == max_r:
+                duble_r.append(i)
+        max_i_c = -1
+        max_i_r = -1
+        if len(duble_c)==1:
+            max_i_c = duble_c[0]
+        else:
+            sample = secret_rnd.sample(duble_c,1)
+            max_i_c = sample[0]
+        if len(duble_r)==1:
+            max_i_r = duble_r[0]
+        else:
+            sample = secret_rnd.sample(duble_r,1) 
+            max_i_r = sample[0]       
+        
         if max_c > max_r:
-            tmp = -1
-            for i in range(0,5):
-                if max_c == col_max[i]:
-                    tmp = i
-                    break
+            tmp = max_i_c
             if tmp==0:
                 res = ["1","6","11"]
             if tmp==1:
@@ -1011,11 +1028,7 @@ def navi():
             #    json.dump(res, file)
             return res
         if max_c < max_r:
-            tmp = -1
-            for i in range(0,3):
-                if max_r == row_max[i]:
-                    tmp = i
-                    break
+            tmp = max_i_r
             if tmp==0:
                 res = ["1","2","3","4","5"]
             if tmp==1:
@@ -1032,11 +1045,7 @@ def navi():
         if max_r == max_c:
             j = secret_rnd.randint(1,2)
             if j==1:
-                tmp = -1
-                for i in range(0,5):
-                 if max_c == col_max[i]:
-                     tmp = i
-                     break
+                tmp = max_i_c
                 if tmp==0:
                     res = ["1","6","11"]
                 if tmp==1:
@@ -1055,11 +1064,7 @@ def navi():
                #     json.dump(res, file)
                 return res
             if j==2:
-                tmp = -1
-                for i in range(0,3):
-                    if max_r == row_max[i]:
-                        tmp = i
-                        break
+                tmp = max_i_r
                 if tmp==0:
                     res = ["1","2","3","4","5"]
                 if tmp==1:

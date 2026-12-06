@@ -3078,11 +3078,11 @@ function update_list_user(data)
     cell8.innerHTML = data[i][7];
     if (data[i][5]=="answered interactive")
         interactive_col++;
-    if (data[i][5]=="main")
+    if (data[i][5].toLowerCase().includes("main"))
         setPlayerStatus(tr, "player-main");
-    if (data[i][5]=="interactive")
+    if (data[i][5].toLowerCase().includes("interactive"))
         setPlayerStatus(tr, "player-playing");
-    if (data[i][5]=="otbor")
+    if (data[i][5].toLowerCase().includes("otbor"))
         setPlayerStatus(tr, "player-otbor");
     if (data[i][5]=="wait")
         tr.classList.remove("player-main","player-playing");
