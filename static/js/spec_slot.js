@@ -1082,7 +1082,7 @@ socket.on("count_answer_interactive_for_spec", (data) => {
         if ((module==0) || (module>=5))
             document.getElementById("users").value = data.toString() + " ответов в интерактиве";
         if (module==1)
-            document.getElementById("users").value = " ответ в интерактиве";
+            document.getElementById("users").value = data.toString() + " ответ в интерактиве";
         if ((module>=2) && (module<=4))
             document.getElementById("users").value = data.toString() + " ответа в интерактиве";
     }
