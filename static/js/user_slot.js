@@ -463,6 +463,7 @@ function get_status(data){
             setGameStatus("Отборочный тур", "otbor");
             document.getElementById("question").hidden = false;
             document.getElementById("otbor_input").hidden = false;
+            document.getElementById("otbor_input").disabled = true;
             document.getElementById("otbor_submit").hidden = false;
            // document.getElementById("au").hidden = false;
             sync_otbor_timer_ui();
@@ -527,6 +528,7 @@ function get_status(data){
         }
         if (data == "warning otbor")
         {
+            document.getElementById("otbor_input").disabled = false;
             document.getElementById("au").value = "20";
             sync_otbor_timer_ui();
         }
