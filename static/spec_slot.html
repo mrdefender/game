@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/styles/spec_slot.css">
+  <link rel="stylesheet" href="/static/styles/spec_slot.css?v=slot-video-v1">
   <link rel="icon" href="{{ url_for('static', filename='img/slot.ico') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles/spec_slot.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/spec_slot.css', v='slot-video-v1') }}">
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="/static/js/csrf.js"></script>
@@ -190,7 +190,7 @@
 
   <script src="/static/js/socket.io.min.js"></script>
   <script src="{{ url_for('static', filename='js/qrcode.min.js') }}"></script>
-  <script src="/static/js/spec_slot.js"></script>
+  <script src="/static/js/spec_slot.js?v=slot-video-v1"></script>
    <script src="/static/js/spec_slot_otbor_timer.js"></script>
   <script src="/static/js/spec_slot_stage_addon.js"></script>
   <script src="/static/js/help_icons_show_patch.js"></script>

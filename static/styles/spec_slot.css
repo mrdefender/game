@@ -3339,3 +3339,51 @@ body.million-win-mode .room-code-toast {
 .slot-otbor-timer.is-danger #slot-otbor-fill { background:#ff526c; }
 .slot-otbor-timer.is-complete .slot-otbor-status { color:#fff4c2; }
 @media(prefers-reduced-motion:reduce){#slot-otbor-fill{transition:none;}}
+
+
+/* SLOT_VIDEO_INTRO_V1 */
+#intro-overlay.slot-video-intro {
+  background: #000 !important;
+  visibility: hidden;
+  transition: none;
+}
+#intro-overlay.slot-video-intro.is-active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+#intro-overlay .slot-intro-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+#intro-overlay .slot-intro-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  background: rgba(0,0,0,.8);
+  color: #fff;
+  text-align: center;
+  font: 20px/1.4 Montserrat, sans-serif;
+}
+#intro-overlay .slot-intro-fallback[hidden],
+#intro-overlay .slot-intro-fallback button[hidden] { display: none; }
+#intro-overlay .slot-intro-fallback button {
+  padding: 12px 24px;
+  border: 1px solid #fff;
+  border-radius: 6px;
+  color: #fff;
+  background: #18395b;
+  font: inherit;
+  cursor: pointer;
+}

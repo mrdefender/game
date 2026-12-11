@@ -2157,33 +2157,88 @@ socket.on("hide_credits", () => {
   }, 700);
 });
 
-socket.on("show_intro", () => {
-  const intro = document.getElementById("intro-overlay");
-  if (!intro) return;
-
-  const animatedItems = intro.querySelectorAll(
-    ".depth-space, .depth-rays, .depth-stars, .depth-tunnel, .depth-logo, .depth-core, .depth-sweep, .intro-flash"
-  );
-
-  intro.classList.remove("is-active");
-
-  animatedItems.forEach((el) => {
-    el.style.animation = "none";
-  });
-
-  void intro.offsetWidth;
-
-  animatedItems.forEach((el) => {
-    el.style.animation = "";
-  });
-
-  intro.classList.add("is-active");
-
-  clearTimeout(window.introHideTimer);
-  window.introHideTimer = setTimeout(() => {
-    intro.classList.remove("is-active");
-  }, 17000);
-});
+/* SLOT_VIDEO_INTRO_V1: keep video and audio on the same media clock. */
+(() => {
+  const init = () => {
+    const intro = document.getElementById('intro-overlay');
+    if (!intro) return;
+    intro.classList.add('slot-video-intro');
+    const video = document.createElement('video');
+    video.src = '/static/video/slot_intro_v1.mp4';
+    video.preload = 'metadata';
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.className = 'slot-intro-video';
+    const fallback = document.createElement('div');
+    fallback.className = 'slot-intro-fallback';
+    fallback.hidden = true;
+    const message = document.createElement('p');
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.textContent = 'Воспроизвести заставку';
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.textContent = 'Пропустить';
+    fallback.append(message, play, skip);
+    intro.replaceChildren(video, fallback);
+    let generation = 0;
+    let watchdog;
+    const active = () => intro.classList.contains('is-active');
+    function finish() {
+      generation++;
+      clearTimeout(watchdog);
+      intro.classList.remove('is-active');
+      fallback.hidden = true;
+      video.pause();
+      try { video.currentTime = 0; } catch (_) {}
+    }
+    function showFallback(text, retry = true) {
+      if (!active()) return;
+      clearTimeout(watchdog);
+      video.pause();
+      message.textContent = text;
+      play.hidden = !retry;
+      fallback.hidden = false;
+    }
+    function watch() {
+      clearTimeout(watchdog);
+      watchdog = setTimeout(() => showFallback('Видео не загрузилось. Повторите запуск или пропустите заставку.'), 20000);
+    }
+    async function attempt() {
+      const token = ++generation;
+      fallback.hidden = true;
+      watch();
+      try {
+        if (video.error) video.load();
+        await video.play();
+      } catch (error) {
+        if (token !== generation || !active()) return;
+        showFallback(error.name === 'NotAllowedError'
+          ? 'Браузер заблокировал автоматическое воспроизведение со звуком.'
+          : 'Не удалось воспроизвести заставку.');
+      }
+    }
+    video.addEventListener('ended', finish);
+    video.addEventListener('playing', () => clearTimeout(watchdog));
+    video.addEventListener('waiting', () => { if (active() && fallback.hidden) watch(); });
+    video.addEventListener('error', () => showFallback('Ошибка загрузки видео.'));
+    play.addEventListener('click', attempt);
+    skip.addEventListener('click', finish);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && active()) finish();
+    });
+    socket.on('show_intro', () => {
+      finish();
+      intro.classList.add('is-active');
+      video.muted = false;
+      video.volume = 1;
+      attempt();
+    });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else init();
+})();
 
 
 /* =========================================================
