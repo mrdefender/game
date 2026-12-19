@@ -309,6 +309,28 @@ function finishSelection(data) {
   setTimeout(showGame, 1700);
 }
 
+let questionAuthorTimer;
+
+function setQuestionText(id, value) {
+  const field = $(id);
+  if (!field) return;
+  const next = String(value ?? "");
+  const previous = field.textContent;
+  if (next === previous) return;
+  if (!next || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    field.textContent = next;
+    return;
+  }
+
+  const roll = document.createElement("span");
+  roll.className = "question-roll";
+  const current = document.createElement("span");
+  current.textContent = next;
+  roll.append(current);
+  if (previous) roll.dataset.previous = previous;
+  field.replaceChildren(roll);
+}
+
 function showQuestion(payload) {
   const data = Array.isArray(payload)
     ? {question: payload[0], author: payload[3]}
@@ -326,14 +348,14 @@ function showQuestion(payload) {
   $("topic-stat").hidden = true;
   $("flips-stat").hidden = true;
   $("section-question").hidden = false;
- $("question-author").textContent = " — Автор вопроса —";
-  $("question-text").textContent = data.question || "";
-  setTimeout(() => {
-    $("question-author").textContent = data.author || "— Автор вопроса —";
-    }, 800);
-  
-  $("num_question").textContent =
-    data.replacement ? "➩" : `В.${Number(data.questionNumber) || Number(state.question) || 1}`;
+  clearTimeout(questionAuthorTimer);
+  setQuestionText("question-author", "— Автор вопроса —");
+  setQuestionText("question-text", data.question || "");
+  questionAuthorTimer = setTimeout(() => {
+    setQuestionText("question-author", data.author || "— Автор вопроса —");
+  }, 800);
+
+  setQuestionText("num_question", data.replacement ? "➩" : `В.${Number(data.questionNumber) || Number(state.question) || 1}`);
 
   renderState(state);
   $("bank-stat").hidden = true;
@@ -354,9 +376,8 @@ function showCorrect(payload) {
   state.wrongIndex = 0;
   if (data.state) state = {...state, ...normalize(data.state)};
 
-  $("question-text").textContent = data.answer || "";
-  $("num_question").textContent =
-    `О.${Number(data.questionNumber) || Number(state.question) || 1}`;
+  setQuestionText("question-text", data.answer || "");
+  setQuestionText("num_question", `О.${Number(data.questionNumber) || Number(state.question) || 1}`);
 
   renderIndicators();
   $(`correct-indicator-${index}`)?.classList.add("correct");
@@ -386,9 +407,8 @@ function showWrong(payload) {
 
   state.wrongIndex = index;
 
-  $("question-text").textContent = data.answer || "";
-  $("num_question").textContent =
-    `О.${Number(data.questionNumber) || Number(state.question) || 1}`;
+  setQuestionText("question-text", data.answer || "");
+  setQuestionText("num_question", `О.${Number(data.questionNumber) || Number(state.question) || 1}`);
 
   renderIndicators();
   const indicator = $(`correct-indicator-${index}`);
@@ -419,9 +439,8 @@ function showPass(payload) {
     state.pass = Math.min(4, Number(data.passCount) || Number(state.pass) + 1);
   }
 
-  $("question-text").textContent = data.answer || "";
-  $("num_question").textContent =
-    `О.${Number(data.questionNumber) || Number(state.question) || 1}`;
+  setQuestionText("question-text", data.answer || "");
+  setQuestionText("num_question", `О.${Number(data.questionNumber) || Number(state.question) || 1}`);
 
   renderIndicators();
   flash($("section-question"));
@@ -438,11 +457,32 @@ function showFlip(payload) {
     state.flips = Math.max(0, Number(state.flips) - 1);
   }
 
-  $("question-text").textContent = data.answer || "";
-  $("num_question").textContent = "➩";
+  setQuestionText("question-text", data.answer || "");
+  setQuestionText("num_question", "➩");
 
   renderState(state);
   flash($("section-question"));
+}
+
+function setBongSum(text, animate = true) {
+  const sum = $("bong-current-sum");
+  if (!sum) return;
+  const next = String(text);
+  const previous = sum.textContent;
+  if (animate && previous === next) return;
+  if (!animate || !previous || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    sum.textContent = next;
+    return;
+  }
+
+  // Keep only the current value in the output's text and accessibility tree.
+  const roll = document.createElement("span");
+  roll.className = "bong-roll";
+  roll.dataset.previous = previous;
+  const current = document.createElement("span");
+  current.textContent = next;
+  roll.append(current);
+  sum.replaceChildren(roll);
 }
 
 function bongPrepare(data) {
@@ -452,7 +492,7 @@ function bongPrepare(data) {
   $("section-bong-game").hidden = false;
   $("section-bong-game").classList.remove("bong");
 
-  $("bong-current-sum").textContent = fmt(data?.currentMoney);
+  setBongSum(fmt(data?.currentMoney), false);
   $("bong-author-label").textContent = data?.authors?.length === 2 ? "АВТОРЫ ВОПРОСОВ" : "АВТОР ВОПРОСА";
   $("bong-question-author").textContent =
     data?.author || "— Автор вопроса —";
@@ -471,7 +511,8 @@ function bongSelected(data) {
     );
   }
 
-  $("bong-current-sum").textContent = "0";
+  $("section-bong-game").classList.remove("bong");
+  setBongSum("0");
   $("bong-status").textContent = "ИГРА ИДЁТ";
 }
 
@@ -479,7 +520,7 @@ function bongValue(data) {
   const value = data?.value ?? data;
   const isBong = ["BONG", "ГОНГ"].includes(String(value).toUpperCase());
 
-  $("bong-current-sum").textContent = isBong ? "ГОНГ" : fmt(value);
+  setBongSum(isBong ? "ГОНГ" : fmt(value));
   $("section-bong-game").classList.toggle("bong", isBong);
 }
 
@@ -507,6 +548,7 @@ function showAward(data, type) {
 }
 
 function reset() {
+  clearTimeout(questionAuthorTimer);
   pregameCountdown?.hide();
   setVersusIntro({show: false, animate: false});
     hide_credits();

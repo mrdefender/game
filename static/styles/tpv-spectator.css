@@ -3676,3 +3676,90 @@ body::after {
   .tpv-countdown__hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .tpv-countdown * { animation: none !important; } }
+
+/* BONG: a fresh pair of layers replaces any unfinished transition. */
+#bong-current-sum {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#bong-current-sum .bong-roll {
+  display: block;
+  position: relative;
+}
+#bong-current-sum .bong-roll > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  #bong-current-sum .bong-roll::before {
+    content: attr(data-previous);
+    content: attr(data-previous) / "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: max-content;
+    color: white;
+    text-shadow: none;
+    opacity: 0;
+    animation: tpvSumOut 180ms ease-in;
+  }
+  #bong-current-sum .bong-roll > span {
+    animation: tpvSumIn 280ms cubic-bezier(.2,.72,.3,1);
+  }
+}
+@keyframes tpvSumOut {
+  from { transform: translate(-50%, 0); opacity: 1; }
+  to { transform: translate(-50%, -.65em); opacity: 0; }
+}
+@keyframes tpvSumIn {
+  from { transform: translateY(.8em); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Highlight the entire sum display while ГОНГ is shown. */
+.bong-panel.bong .bong-result,
+.bong-panel.bong #bong-current-sum {
+  background: #c40000;
+}
+
+/* Animate the text inside the fixed question frames. */
+.question-roll {
+  display: block;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+.question-roll > span { display: block; }
+#question-text .question-roll {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+#question-author .question-roll > span,
+#question-author .question-roll::before {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .question-roll[data-previous]::before {
+    content: attr(data-previous) / "";
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    animation: tpvQuestionOut 120ms ease-in;
+  }
+  .question-roll > span {
+    animation: tpvQuestionIn 280ms ease-out;
+  }
+  #num_question .question-roll { width: 100%; text-align: center; }
+  #question-text .question-roll::before {
+    display: grid;
+    align-content: center;
+  }
+}
+@keyframes tpvQuestionOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-.32em); }
+}
+@keyframes tpvQuestionIn {
+  0%, 35% { opacity: 0; transform: translateY(.4em); }
+  to { opacity: 1; transform: translateY(0); }
+}
